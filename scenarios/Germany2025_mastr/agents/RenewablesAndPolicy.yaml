@@ -1,0 +1,330 @@
+Agents:
+  - Type: RenewableTrader
+    Id: 11
+    Attributes:
+      ShareOfRevenues: 0.0
+
+  - Type: SystemOperatorTrader
+    Id: 13
+
+  - Type: NoSupportTrader  # marketer of plants without support: bids at marginal cost, passes on market revenue
+    Id: 14
+    Attributes:
+      ShareOfRevenues: 0.0
+
+  - Type: SupportPolicy
+    Id: 90
+    Attributes:
+      SetSupportData:
+        - PolicySet: PvFit
+          FIT:
+            TsFit: 120.0 # Value loosely calibrated to levelised cost; no actual support; does not affect bidding behavior
+        - PolicySet: WindOnFit
+          FIT:
+            TsFit: 85.0 # Value loosely calibrated to levelised cost; no actual support
+        - PolicySet: RunOfRiver
+          FIT:
+            TsFit: 100.0 # Dummy tariff to ensure real feed-in occurs
+        - PolicySet: Biogas
+          FIT:
+            TsFit: 100.0 # Dummy tariff to ensure real feed-in occurs
+        - PolicySet: OtherRES
+          FIT:
+            TsFit: 100.0 # Dummy tariff to ensure real feed-in occurs
+        # Biogas / biomass in the market premium: bid = variable cost - premium; premium = strike - monthly
+        # baseload average (Biogas is not a yield-weighted carrier). Flexibility payments are per kW -> not in bids.
+        - PolicySet: BiogasMpvar
+          MPVAR:
+            Lcoe: 180.0 # PLACEHOLDER strike (EEG 2009/2012-era biogas tariffs); replace with fleet-average set value
+            IsEligibleAtNegativePrices: 24 # fleet mostly pre-2016 -> keeps premium; bids stay > 0 while opex > premium
+        # Hydro in the market premium: low strikes, often below market prices -> premium small or 0, bids near 0.
+        - PolicySet: HydroMpvar
+          MPVAR:
+            Lcoe: 70.0 # PLACEHOLDER low strike; replace with fleet-average set value
+            IsEligibleAtNegativePrices: 24 # older / small plants keep the premium; newer large plants would be 0
+        - PolicySet: PvMpvarPre2016
+          MPVAR:
+            Lcoe: 225.0 # placeholder (DLR clusters 2-5, capacity-weighted)
+            IsEligibleAtNegativePrices: 24 # no negative price rule for pre-2016 plants
+        - PolicySet: PvMpvar2016to2020
+          MPVAR:
+            Lcoe: 65.0 # placeholder (DLR cluster 1)
+            IsEligibleAtNegativePrices: 6 # 6h rule
+        - PolicySet: PvMpvar2021toFeb2025
+          MPVAR:
+            Lcoe: 60.0 # placeholder (DLR cluster 1)
+            IsEligibleAtNegativePrices: 3 # 3h rule
+        - PolicySet: PvMpvarPostFeb2025
+          MPVAR:
+            Lcoe: 55.0 # placeholder (DLR cluster 1)
+            IsEligibleAtNegativePrices: 0 # no premium at negative prices for post-2025-02-25 plants
+        - PolicySet: WindOnMpvarPre2016
+          MPVAR:
+            Lcoe: 87.0
+            IsEligibleAtNegativePrices: 24 # no negative price rule for pre-2016 plants
+        - PolicySet: WindOnMpvar2016to2020
+          MPVAR:
+            Lcoe: 75.0
+            IsEligibleAtNegativePrices: 6 # 6h rule
+        - PolicySet: WindOnMpvar2021toFeb2025
+          MPVAR:
+            Lcoe: 80.0
+            IsEligibleAtNegativePrices: 3 # 3h rule
+        - PolicySet: WindOnMpvarPostFeb2025
+          MPVAR:
+            Lcoe: 85.0
+            IsEligibleAtNegativePrices: 0 # no negative price rule for post-2025 plants
+        # Offshore Lcoe = strike (anzulegender Wert) effective in 2025, capacity-weighted over the farms in each
+        # vintage (farm commissioning dates from MaStR wind_extended).
+        - PolicySet: WindOffMpvarPre2016
+          MPVAR:
+            # 154 = extended initial period (all farms assumed still in it). The 2009-2013 farms (alpha ventus,
+            # BARD Offshore 1, Baltic 1; 547 MW) may already be at the 39 base rate depending on distance to
+            # shore / water depth -> range 135 (if those are at 39) to 154.
+            Lcoe: 154
+            IsEligibleAtNegativePrices: 24 # no negative price rule for pre-2016 plants
+        - PolicySet: WindOffMpvar2016to2020
+          MPVAR:
+            # 175 = capacity-weighted: 2016 farms (Gode Wind 1/2, Sandbank; 910 MW) past the 8-year compressed
+            # period -> 154; 2017 farms (Veja Mate, Nordsee One, Wikinger, Nordergruende; 1,231 MW) leave the
+            # 194 period during 2025 -> ~174 (half-year blend); 2018-2020 farms (Merkur, Borkum Riffgrund 2,
+            # Arkona, Hohe See, Deutsche Bucht, Trianel Borkum 2, Albatros; 2,352 MW) still compressed -> 184.
+            Lcoe: 175
+            IsEligibleAtNegativePrices: 6 # 6h rule
+        - PolicySet: WindOffMpvar2021toFeb2025
+          MPVAR:
+            # ~47 = 2018 tender round average (Kaskasi, Arcadis Ost I, Baltic Eagle, Gode Wind 3; 1,341 MW).
+            # Individual awards vary; check Gode Wind 3's round / award.
+            Lcoe: 47
+            IsEligibleAtNegativePrices: 3 # 3h rule
+        - PolicySet: WindOffMpvarPostFeb2025
+          MPVAR:
+            # 0 = merchant (2017-round zero-cent awards: EnBW He Dreiht, Borkum Riffgrund 3; 518 MW, online
+            # Nov-Dec 2025). Premium always 0 -> bids at marginal cost, same as a NoSupportTrader.
+            Lcoe: 0
+            IsEligibleAtNegativePrices: 0 # no premium at negative prices for post-2025-02-25 plants
+
+  - Type: VariableRenewableOperator
+    Id: 10
+    Attributes:
+      PolicySet: PvFit
+      EnergyCarrier: PV
+      SupportInstrument: FIT
+      InstalledPowerInMW: 69498. # Source: https://ee-direktvermarktung.oeko-institute.eu/direktvermarktung
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/solar_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 20
+    Attributes:
+      PolicySet: WindOnFit
+      SupportInstrument: FIT
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 1586. # Source: https://ee-direktvermarktung.oeko-institute.eu/direktvermarktung
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 50
+    Attributes:
+      PolicySet: RunOfRiver
+      SupportInstrument: FIT
+      EnergyCarrier: RunOfRiver
+      InstalledPowerInMW: 373. # Source: https://ee-direktvermarktung.oeko-institute.eu/direktvermarktung
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/run_of_river_profile.csv"
+
+  - Type: VariableRenewableOperator  # hydro in the market premium: bids ~ -premium (small), spills at negative prices
+    Id: 51
+    Attributes:
+      PolicySet: HydroMpvar
+      SupportInstrument: MPVAR
+      EnergyCarrier: RunOfRiver
+      InstalledPowerInMW: 900. # ~0.9 GW in the market premium (Oeko-Institut direct-marketing statistics)
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/run_of_river_profile.csv"
+
+  - Type: VariableRenewableOperator  # merchant hydro (NoSupportTrader 14): bids at ~0, curtails at negative prices
+    Id: 54
+    Attributes:
+      EnergyCarrier: RunOfRiver
+      # 400 MW other direct marketing (Oeko-Institut) + 3,710 MW remainder of the 5,383 MW ENTSO-E hydro fleet
+      # (run-of-river + reservoir) that is outside the EEG statistics (large, old non-EEG plants -> merchant),
+      # so the hydro total matches the capacity the profile was built against.
+      InstalledPowerInMW: 4110.
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/run_of_river_profile.csv"
+
+  - Type: Biogas
+    Id: 52
+    Attributes:
+      PolicySet: Biogas
+      SupportInstrument: FIT
+      EnergyCarrier: Biogas
+      InstalledPowerInMW: 693. # Source: https://ee-direktvermarktung.oeko-institute.eu/direktvermarktung
+      OpexVarInEURperMWH: 0.0
+      DispatchTimeSeries: "./timeseries/biomass_profile.csv"
+      OperationMode: FROM_FILE
+
+  # Biogas / biomass in the market premium. FROM_FILE: volume follows the (actual-generation) profile, the bid
+  # (variable cost - premium) only decides curtailment. A peak-shaped profile with a must-run base would be closer
+  # to how flexible plants with gas storage actually run.
+  - Type: Biogas
+    Id: 55
+    Attributes:
+      PolicySet: BiogasMpvar
+      SupportInstrument: MPVAR
+      EnergyCarrier: Biogas
+      InstalledPowerInMW: 7200. # ~7.2 GW in the market premium (Oeko-Institut direct-marketing statistics)
+      OpexVarInEURperMWH: 100.0 # PLACEHOLDER variable cost (substrate + O&M); replace with a sourced value
+      DispatchTimeSeries: "./timeseries/biomass_profile.csv"
+      OperationMode: FROM_FILE
+
+  # Biogas / biomass out of support (other direct marketing, NoSupportTrader 14): bids at variable cost, so it
+  # only runs in higher-price hours. Heat-driven must-run is not represented.
+  - Type: Biogas
+    Id: 56
+    Attributes:
+      EnergyCarrier: Biogas
+      InstalledPowerInMW: 900. # ~0.9 GW other direct marketing (Oeko-Institut direct-marketing statistics)
+      OpexVarInEURperMWH: 100.0 # PLACEHOLDER variable cost (substrate + O&M); replace with a sourced value
+      DispatchTimeSeries: "./timeseries/biomass_profile.csv"
+      OperationMode: FROM_FILE
+
+  - Type: VariableRenewableOperator
+    Id: 53
+    Attributes:
+      PolicySet: OtherRES
+      EnergyCarrier: Other
+      SupportInstrument: FIT
+      InstalledPowerInMW: 144. # Source: https://ee-direktvermarktung.oeko-institute.eu/direktvermarktung
+      OpexVarInEURperMWH: 1.2
+      YieldProfile: "./timeseries/other_res_profile.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 60
+    Attributes:
+      PolicySet: PvMpvarPre2016
+      EnergyCarrier: PV
+      SupportInstrument: MPVAR
+      InstalledPowerInMW: 6653. # MaStR 9,024 (2005-2015, DM flag / tender) x0.7373 so DM + PvFit = MaStR year-end PV fleet (103,900 MW)
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/solar_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 61
+    Attributes:
+      PolicySet: PvMpvar2016to2020
+      EnergyCarrier: PV
+      SupportInstrument: MPVAR
+      InstalledPowerInMW: 6168. # MaStR 8,366 (2016-2020, DM flag / tender / >100 kW) x0.7373
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/solar_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 62
+    Attributes:
+      PolicySet: PvMpvar2021toFeb2025
+      EnergyCarrier: PV
+      SupportInstrument: MPVAR
+      InstalledPowerInMW: 15766. # MaStR 21,384 (2021 to 2025-02-24, DM flag / tender / >100 kW) x0.7373
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/solar_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 63
+    Attributes:
+      PolicySet: PvMpvarPostFeb2025
+      EnergyCarrier: PV
+      SupportInstrument: MPVAR
+      InstalledPowerInMW: 5815. # MaStR 7,886 (2025-02-25 to year-end, DM flag / tender / >100 kW) x0.7373
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/solar_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 70
+    Attributes:
+      PolicySet: WindOnMpvarPre2016
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 21559.  # 2005-2015 vintage (25,770) less FIT, Ausfallvergütung and voluntary exits to sonstige DV; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 71
+    Attributes:
+      PolicySet: WindOnMpvar2016to2020
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 14810. # source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 72
+    Attributes:
+      PolicySet: WindOnMpvar2021toFeb2025
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 11770.  # 2021-2022 (4,340) + 2023 to 2025-02-24 (7,430); source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 73
+    Attributes:
+      PolicySet: WindOnMpvarPostFeb2025
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 4760.  # MaStR year-end 2025 (2025-02-25 onward); growth during 2025 is in the ENWEX profile; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 74
+    Attributes:
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 13665. # merchant (NoSupportTrader): EEG support expired (EEG commissioning <= 2004, MaStR year-end 11,040) + 2,625 of the 2005-2015 vintage not in the market premium or FIT (other direct marketing / Ausfallverguetung: 25,770 - 21,559 - 1,586) so onshore totals MaStR year-end 68,150; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_onshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 80
+    Attributes:
+      PolicySet: WindOffMpvarPre2016
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOff
+      InstalledPowerInMW: 3382. # EEG commissioning 2009-2015, year-end 2025; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_offshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 81
+    Attributes:
+      PolicySet: WindOffMpvar2016to2020
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOff
+      InstalledPowerInMW: 4492. # EEG commissioning 2016-2020, year-end 2025; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_offshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 82
+    Attributes:
+      PolicySet: WindOffMpvar2021toFeb2025
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOff
+      InstalledPowerInMW: 1341. # 2021-2022 (341) + 2023 to 2025-02-24 (1,000), year-end 2025; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_offshore_profile_enwex.csv"
+
+  - Type: VariableRenewableOperator
+    Id: 83
+    Attributes:
+      PolicySet: WindOffMpvarPostFeb2025
+      SupportInstrument: MPVAR
+      EnergyCarrier: WindOff
+      InstalledPowerInMW: 518. # commissioned 2025-02-25 to year-end 2025; source: MASTR
+      OpexVarInEURperMWH: 0.0
+      YieldProfile: "./timeseries/wind_offshore_profile_enwex.csv"

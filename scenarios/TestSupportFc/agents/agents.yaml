@@ -1,0 +1,271 @@
+Agents:
+  - Type: DayAheadMarketSingleZone
+    Id: 1
+    Attributes:
+      Clearing:
+        DistributionMethod: SAME_SHARES
+      GateClosureInfoOffsetInSeconds: 31
+  - Type: CarbonMarket
+    Id: 3
+    Attributes:
+      OperationMode: FIXED
+      Co2Prices: "./timeseries/co2_price.csv"
+  - Type: FuelsMarket
+    Id: 4
+    Attributes:
+      FuelPrices:
+        - FuelType: HARD_COAL
+          Price: "./timeseries/coal_price.csv"
+          ConversionFactor: 1.0
+        - FuelType: NATURAL_GAS
+          Price: "./timeseries/gas_price.csv"
+          ConversionFactor: 1.0
+        - FuelType: LIGNITE
+          Price: 5.0
+          ConversionFactor: 1.0
+  - Type: DemandTrader
+    Id: 100
+    Attributes:
+      Loads:
+        - ValueOfLostLoad: 3000.0
+          DemandSeries: "./timeseries/load.csv"
+  - Type: PredefinedPlantBuilder
+    Id: 2001
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: HARD_COAL
+        SpecificCo2EmissionsInTperMWH: 0.34
+        OutageFactor: "./timeseries/coal_outage.csv"
+        OpexVarInEURperMWH: 3.0
+        CyclingCostInEURperMW: 20.0
+        MustRunFactor: "./timeseries/coal_mustrun.csv"
+      Efficiency:
+        Minimal: 0.36
+        Maximal: 0.46
+      BlockSizeInMW: 500.0
+      InstalledPowerInMW: 16000.0
+  - Type: PredefinedPlantBuilder
+    Id: 2002
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: NATURAL_GAS
+        SpecificCo2EmissionsInTperMWH: 0.202
+        OutageFactor: "./timeseries/gas_outage.csv"
+        OpexVarInEURperMWH: 1.2
+        CyclingCostInEURperMW: 30.0
+      Efficiency:
+        Minimal: 0.35
+        Maximal: 0.58
+      BlockSizeInMW: 400.0
+      InstalledPowerInMW: 14000.0
+  - Type: ConventionalPlantOperator
+    Id: 501
+  - Type: ConventionalPlantOperator
+    Id: 502
+  - Type: ConventionalTrader
+    Id: 1001
+    Attributes:
+      MinimumMarkup: 0.0
+      MaximumMarkup: 3.0
+  - Type: ConventionalTrader
+    Id: 1002
+    Attributes:
+      MinimumMarkup: 0.0
+      MaximumMarkup: 6.0
+  - Type: RenewableTrader
+    Id: 11
+    Attributes:
+      ShareOfRevenues: 0.1
+  - Type: RenewableTrader
+    Id: 14
+    Attributes:
+      ShareOfRevenues: 0.0
+      MarketValueForecastMethod: FROM_FILE
+      MarketValueForecasts:
+        - EnergyCarrier: PV
+          Forecast: "./timeseries/mv_pv.csv"
+        - EnergyCarrier: WindOn
+          Forecast: "./timeseries/mv_wind.csv"
+  - Type: SystemOperatorTrader
+    Id: 13
+  - Type: SensitivityForecaster
+    Id: 6
+    Attributes:
+      Clearing:
+        DistributionMethod: SAME_SHARES
+      ForecastPeriodInHours: 240
+  - Type: SupportPolicy
+    Id: 90
+    Attributes:
+      SetSupportData:
+        - PolicySet: MpvarWind
+          MPVAR:
+            Lcoe: "./timeseries/lcoe_wind.csv"
+        - PolicySet: MpfixPv
+          MPFIX:
+            Premium: "./timeseries/premium_fix.csv"
+        - PolicySet: MpfixPvNoNeg
+          MPFIX:
+            Premium: 25.0
+            IsEligibleAtNegativePrices: 0
+        - PolicySet: CfdWind
+          CFD:
+            Lcoe: "./timeseries/lcoe_wind_b.csv"
+        - PolicySet: CfdPvNoNeg
+          CFD:
+            Lcoe: "./timeseries/lcoe_pv.csv"
+            IsEligibleAtNegativePrices: 0
+        - PolicySet: CpRor
+          CP:
+            Premium: "./timeseries/premium_cap.csv"
+        - PolicySet: FinCfdPv
+          FINANCIAL_CFD:
+            Premium: "./timeseries/premium_fin.csv"
+            ReferenceYieldProfile: "./timeseries/pv_a.csv"
+        - PolicySet: MpvarWindFile
+          MPVAR:
+            Lcoe: "./timeseries/lcoe_wind.csv"
+        - PolicySet: CfdPvFile
+          CFD:
+            Lcoe: "./timeseries/lcoe_pv.csv"
+        - PolicySet: MpvarPvFileNoNeg
+          MPVAR:
+            Lcoe: 77.0
+            IsEligibleAtNegativePrices: 0
+        - PolicySet: MpfixWindFile
+          MPFIX:
+            Premium: "./timeseries/premium_fix.csv"
+        - PolicySet: PvFit
+          FIT:
+            TsFit: 100.0
+        - PolicySet: WindFit
+          FIT:
+            TsFit: 90.0
+  - Type: VariableRenewableOperator
+    Id: 20
+    Attributes:
+      PolicySet: MpvarWind
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 6000.0
+      OpexVarInEURperMWH: 1.5
+      SupportInstrument: MPVAR
+      YieldProfile: "./timeseries/wind_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 21
+    Attributes:
+      PolicySet: MpvarWind
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 3000.0
+      OpexVarInEURperMWH: 1.5
+      SupportInstrument: MPVAR
+      YieldProfile: "./timeseries/wind_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 22
+    Attributes:
+      PolicySet: MpfixPv
+      EnergyCarrier: PV
+      InstalledPowerInMW: 8000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: MPFIX
+      YieldProfile: "./timeseries/pv_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 23
+    Attributes:
+      PolicySet: MpfixPvNoNeg
+      EnergyCarrier: PV
+      InstalledPowerInMW: 4000.0
+      OpexVarInEURperMWH: 2.0
+      SupportInstrument: MPFIX
+      YieldProfile: "./timeseries/pv_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 24
+    Attributes:
+      PolicySet: CfdWind
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 5000.0
+      OpexVarInEURperMWH: 0.5
+      SupportInstrument: CFD
+      YieldProfile: "./timeseries/wind_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 25
+    Attributes:
+      PolicySet: CfdPvNoNeg
+      EnergyCarrier: PV
+      InstalledPowerInMW: 5000.0
+      OpexVarInEURperMWH: 1.0
+      SupportInstrument: CFD
+      YieldProfile: "./timeseries/pv_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 26
+    Attributes:
+      PolicySet: CpRor
+      EnergyCarrier: RunOfRiver
+      InstalledPowerInMW: 3000.0
+      OpexVarInEURperMWH: 2.0
+      SupportInstrument: CP
+      YieldProfile: "./timeseries/ror.csv"
+  - Type: VariableRenewableOperator
+    Id: 27
+    Attributes:
+      PolicySet: FinCfdPv
+      EnergyCarrier: PV
+      InstalledPowerInMW: 6000.0
+      OpexVarInEURperMWH: 0.5
+      SupportInstrument: FINANCIAL_CFD
+      YieldProfile: "./timeseries/pv_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 30
+    Attributes:
+      PolicySet: MpvarWindFile
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 4000.0
+      OpexVarInEURperMWH: 1.0
+      SupportInstrument: MPVAR
+      YieldProfile: "./timeseries/wind_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 31
+    Attributes:
+      PolicySet: CfdPvFile
+      EnergyCarrier: PV
+      InstalledPowerInMW: 5000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: CFD
+      YieldProfile: "./timeseries/pv_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 32
+    Attributes:
+      PolicySet: MpvarPvFileNoNeg
+      EnergyCarrier: PV
+      InstalledPowerInMW: 3000.0
+      OpexVarInEURperMWH: 1.0
+      SupportInstrument: MPVAR
+      YieldProfile: "./timeseries/pv_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 33
+    Attributes:
+      PolicySet: MpfixWindFile
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 2500.0
+      OpexVarInEURperMWH: 1.0
+      SupportInstrument: MPFIX
+      YieldProfile: "./timeseries/wind_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 40
+    Attributes:
+      PolicySet: PvFit
+      EnergyCarrier: PV
+      InstalledPowerInMW: 12000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: FIT
+      YieldProfile: "./timeseries/pv_b.csv"
+  - Type: VariableRenewableOperator
+    Id: 41
+    Attributes:
+      PolicySet: WindFit
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 3000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: FIT
+      YieldProfile: "./timeseries/wind_a.csv"

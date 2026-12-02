@@ -1,0 +1,18 @@
+Contracts:
+  - {SenderId: 1, ReceiverId: 6, ProductName: TransmissionCapacities, FirstDeliveryTime: -100, Every: 1 year}
+  - {SenderId: 6, ReceiverId: 99, ProductName: TransmissionAndBidForecasts, FirstDeliveryTime: -17, Every: 1 hour}
+  - {SenderId: 99, ReceiverId: 6, ProductName: MarketCouplingForecastResult, FirstDeliveryTime: -16, Every: 1 hour}
+  - {SenderId: 6, ReceiverId: 1004, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 1004, ReceiverId: 504, ProductName: ForecastRequestForward, FirstDeliveryTime: -25, Every: 1 hour}
+  - {SenderId: 504, ReceiverId: 4, ProductName: FuelPriceForecastRequest, FirstDeliveryTime: -24, Every: 1 hour}
+  - {SenderId: 504, ReceiverId: 3, ProductName: Co2PriceForecastRequest, FirstDeliveryTime: -24, Every: 1 hour}
+  - {SenderId: 4, ReceiverId: 504, ProductName: FuelPriceForecast, FirstDeliveryTime: -23, Every: 1 hour}
+  - {SenderId: 3, ReceiverId: 504, ProductName: Co2PriceForecast, FirstDeliveryTime: -23, Every: 1 hour}
+  - {SenderId: 504, ReceiverId: 1004, ProductName: MarginalCostForecast, FirstDeliveryTime: -22, Every: 1 hour}
+  - {SenderId: 1004, ReceiverId: 6, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}
+  - {SenderId: 6, ReceiverId: 100, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 100, ReceiverId: 6, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}
+  - {SenderId: 6, ReceiverId: 12, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 12, ReceiverId: [10, 20], ProductName: ForecastRequestForward, FirstDeliveryTime: -25, Every: 1 hour}
+  - {SenderId: [10, 20], ReceiverId: 12, ProductName: MarginalCostForecast, FirstDeliveryTime: -22, Every: 1 hour}
+  - {SenderId: 12, ReceiverId: 6, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}

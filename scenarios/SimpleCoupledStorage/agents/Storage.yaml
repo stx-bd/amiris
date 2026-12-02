@@ -1,0 +1,83 @@
+Agents:
+# Market A
+
+  - Type: GenericFlexibilityTrader   # MIN_SYSTEM_COST / ENSURE_DISPATCH
+    Id: 700
+    Attributes:
+      Assessment:
+        Type: MIN_SYSTEM_COST
+      Bidding:
+        SchedulingHorizonInHours: 24
+        Type: ENSURE_DISPATCH
+      Device:
+        ChargingEfficiency: 0.85
+        DischargingEfficiency: 0.8
+        EnergyContentUpperLimitInMWH: 6000.0
+        GrossChargingPowerInMW: 800.0
+        InitialEnergyContentInMWH: 2500.0
+        NetDischargingPowerInMW: 700.0
+      StateDiscretisation:
+        EnergyResolutionInMWH: 100.0
+        PlanningHorizonInHours: 168
+        Type: STATE_OF_CHARGE
+
+  - Type: GenericFlexibilityTrader   # MAX_PROFIT / STORAGE_CONTENT_VALUE
+    Id: 701
+    Attributes:
+      Assessment:
+        Type: MAX_PROFIT
+      Bidding:
+        SchedulingHorizonInHours: 24
+        Type: STORAGE_CONTENT_VALUE
+      Device:
+        ChargingEfficiency: 0.9
+        DischargingEfficiency: 0.88
+        EnergyContentUpperLimitInMWH: 3000.0
+        GrossChargingPowerInMW: 500.0
+        InitialEnergyContentInMWH: 1000.0
+        NetDischargingPowerInMW: 450.0
+      StateDiscretisation:
+        EnergyResolutionInMWH: 50.0
+        PlanningHorizonInHours: 168
+        Type: STATE_OF_CHARGE
+# Market B
+
+  - Type: GenericFlexibilityTrader   # MAX_PROFIT / STORAGE_CONTENT_VALUE
+    Id: 710
+    Attributes:
+      Assessment:
+        Type: MAX_PROFIT
+      Bidding:
+        SchedulingHorizonInHours: 24
+        Type: STORAGE_CONTENT_VALUE
+      Device:
+        ChargingEfficiency: 0.87
+        DischargingEfficiency: 0.85
+        EnergyContentUpperLimitInMWH: 5000.0
+        GrossChargingPowerInMW: 900.0
+        InitialEnergyContentInMWH: 2000.0
+        NetDischargingPowerInMW: 850.0
+      StateDiscretisation:
+        EnergyResolutionInMWH: 80.0
+        PlanningHorizonInHours: 168
+        Type: STATE_OF_CHARGE
+
+  - Type: GenericFlexibilityTrader   # MIN_SYSTEM_COST / ENSURE_DISPATCH
+    Id: 711
+    Attributes:
+      Assessment:
+        Type: MIN_SYSTEM_COST
+      Bidding:
+        SchedulingHorizonInHours: 24
+        Type: ENSURE_DISPATCH
+      Device:
+        ChargingEfficiency: 0.92
+        DischargingEfficiency: 0.9
+        EnergyContentUpperLimitInMWH: 2000.0
+        GrossChargingPowerInMW: 400.0
+        InitialEnergyContentInMWH: 800.0
+        NetDischargingPowerInMW: 380.0
+      StateDiscretisation:
+        EnergyResolutionInMWH: 40.0
+        PlanningHorizonInHours: 168
+        Type: STATE_OF_CHARGE

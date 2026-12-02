@@ -1,0 +1,594 @@
+Contracts:
+  - SenderId: 2001
+    ReceiverId: 501
+    ProductName: PowerPlantPortfolio
+    FirstDeliveryTime: -60
+    Every: "1 year"
+  - SenderId: 1
+    ReceiverId: 1001
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 501
+    ProductName: GateClosureForward
+    FirstDeliveryTime: -9
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 4
+    ProductName: FuelPriceRequest
+    FirstDeliveryTime: -3
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 3
+    ProductName: Co2PriceRequest
+    FirstDeliveryTime: -3
+    Every: "1 hour"
+  - SenderId: 4
+    ReceiverId: 501
+    ProductName: FuelPrice
+    FirstDeliveryTime: -2
+    Every: "1 hour"
+  - SenderId: 3
+    ReceiverId: 501
+    ProductName: Co2Price
+    FirstDeliveryTime: -2
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 1001
+    ProductName: MarginalCost
+    FirstDeliveryTime: -1
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 1001
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 501
+    ProductName: DispatchAssignment
+    FirstDeliveryTime: 5
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 501
+    ProductName: Payout
+    FirstDeliveryTime: 6
+    Every: "1 hour"
+  - SenderId: 6
+    ReceiverId: 1001
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 501
+    ProductName: ForecastRequestForward
+    FirstDeliveryTime: -25
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 4
+    ProductName: FuelPriceForecastRequest
+    FirstDeliveryTime: -24
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 3
+    ProductName: Co2PriceForecastRequest
+    FirstDeliveryTime: -24
+    Every: "1 hour"
+  - SenderId: 4
+    ReceiverId: 501
+    ProductName: FuelPriceForecast
+    FirstDeliveryTime: -23
+    Every: "1 hour"
+  - SenderId: 3
+    ReceiverId: 501
+    ProductName: Co2PriceForecast
+    FirstDeliveryTime: -23
+    Every: "1 hour"
+  - SenderId: 501
+    ReceiverId: 1001
+    ProductName: MarginalCostForecast
+    FirstDeliveryTime: -22
+    Every: "1 hour"
+  - SenderId: 1001
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 2002
+    ReceiverId: 502
+    ProductName: PowerPlantPortfolio
+    FirstDeliveryTime: -60
+    Every: "1 year"
+  - SenderId: 1
+    ReceiverId: 1002
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 502
+    ProductName: GateClosureForward
+    FirstDeliveryTime: -9
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 4
+    ProductName: FuelPriceRequest
+    FirstDeliveryTime: -3
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 3
+    ProductName: Co2PriceRequest
+    FirstDeliveryTime: -3
+    Every: "1 hour"
+  - SenderId: 4
+    ReceiverId: 502
+    ProductName: FuelPrice
+    FirstDeliveryTime: -2
+    Every: "1 hour"
+  - SenderId: 3
+    ReceiverId: 502
+    ProductName: Co2Price
+    FirstDeliveryTime: -2
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 1002
+    ProductName: MarginalCost
+    FirstDeliveryTime: -1
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 1002
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 502
+    ProductName: DispatchAssignment
+    FirstDeliveryTime: 5
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 502
+    ProductName: Payout
+    FirstDeliveryTime: 6
+    Every: "1 hour"
+  - SenderId: 6
+    ReceiverId: 1002
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 502
+    ProductName: ForecastRequestForward
+    FirstDeliveryTime: -25
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 4
+    ProductName: FuelPriceForecastRequest
+    FirstDeliveryTime: -24
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 3
+    ProductName: Co2PriceForecastRequest
+    FirstDeliveryTime: -24
+    Every: "1 hour"
+  - SenderId: 4
+    ReceiverId: 502
+    ProductName: FuelPriceForecast
+    FirstDeliveryTime: -23
+    Every: "1 hour"
+  - SenderId: 3
+    ReceiverId: 502
+    ProductName: Co2PriceForecast
+    FirstDeliveryTime: -23
+    Every: "1 hour"
+  - SenderId: 502
+    ReceiverId: 1002
+    ProductName: MarginalCostForecast
+    FirstDeliveryTime: -22
+    Every: "1 hour"
+  - SenderId: 1002
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 100
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 100
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 100
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 6
+    ReceiverId: 100
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 100
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 90
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 90
+    ReceiverId: 90
+    ProductName: MarketValueCalculation
+    FirstDeliveryTime: 2626204
+    Every: "1 month"
+  - SenderId: 1
+    ReceiverId: 6
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ReceiverId: 11
+    ProductName: SetRegistration
+    FirstDeliveryTime: -37
+    Every: "1 year"
+  - SenderId: 1
+    ReceiverId: 11
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ProductName: GateClosureForward
+    FirstDeliveryTime: -9
+    Every: "1 hour"
+  - SenderId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ReceiverId: 11
+    ProductName: MarginalCost
+    FirstDeliveryTime: -1
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 11
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ProductName: DispatchAssignment
+    FirstDeliveryTime: 5
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ProductName: Payout
+    FirstDeliveryTime: 2626204
+    Every: "1 month"
+  - SenderId: 6
+    ReceiverId: 11
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ProductName: ForecastRequestForward
+    FirstDeliveryTime: -25
+    Every: "1 hour"
+  - SenderId:
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+    ReceiverId: 11
+    ProductName: MarginalCostForecast
+    FirstDeliveryTime: -22
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId: 90
+    ProductName: SupportInfoRequest
+    FirstDeliveryTime: -35
+    Every: "1 year"
+  - SenderId: 90
+    ReceiverId: 11
+    ProductName: SupportInfo
+    FirstDeliveryTime: -33
+    Every: "1 year"
+  - SenderId: 11
+    ReceiverId: 90
+    ProductName: YieldPotential
+    FirstDeliveryTime: 1
+    Every: "1 hour"
+  - SenderId: 11
+    ReceiverId: 90
+    ProductName: SupportPayoutRequest
+    FirstDeliveryTime: 2626200
+    Every: "1 month"
+  - SenderId: 90
+    ReceiverId: 11
+    ProductName: SupportPayout
+    FirstDeliveryTime: 2626202
+    Every: "1 month"
+  - SenderId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ReceiverId: 14
+    ProductName: SetRegistration
+    FirstDeliveryTime: -37
+    Every: "1 year"
+  - SenderId: 1
+    ReceiverId: 14
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ProductName: GateClosureForward
+    FirstDeliveryTime: -9
+    Every: "1 hour"
+  - SenderId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ReceiverId: 14
+    ProductName: MarginalCost
+    FirstDeliveryTime: -1
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 14
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ProductName: DispatchAssignment
+    FirstDeliveryTime: 5
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ProductName: Payout
+    FirstDeliveryTime: 2626204
+    Every: "1 month"
+  - SenderId: 6
+    ReceiverId: 14
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ProductName: ForecastRequestForward
+    FirstDeliveryTime: -25
+    Every: "1 hour"
+  - SenderId:
+      - 30
+      - 31
+      - 32
+      - 33
+    ReceiverId: 14
+    ProductName: MarginalCostForecast
+    FirstDeliveryTime: -22
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId: 90
+    ProductName: SupportInfoRequest
+    FirstDeliveryTime: -35
+    Every: "1 year"
+  - SenderId: 90
+    ReceiverId: 14
+    ProductName: SupportInfo
+    FirstDeliveryTime: -33
+    Every: "1 year"
+  - SenderId: 14
+    ReceiverId: 90
+    ProductName: YieldPotential
+    FirstDeliveryTime: 1
+    Every: "1 hour"
+  - SenderId: 14
+    ReceiverId: 90
+    ProductName: SupportPayoutRequest
+    FirstDeliveryTime: 2626200
+    Every: "1 month"
+  - SenderId: 90
+    ReceiverId: 14
+    ProductName: SupportPayout
+    FirstDeliveryTime: 2626202
+    Every: "1 month"
+  - SenderId:
+      - 40
+      - 41
+    ReceiverId: 13
+    ProductName: SetRegistration
+    FirstDeliveryTime: -37
+    Every: "1 year"
+  - SenderId: 1
+    ReceiverId: 13
+    ProductName: GateClosureInfo
+    FirstDeliveryTime: -30
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId:
+      - 40
+      - 41
+    ProductName: GateClosureForward
+    FirstDeliveryTime: -9
+    Every: "1 hour"
+  - SenderId:
+      - 40
+      - 41
+    ReceiverId: 13
+    ProductName: MarginalCost
+    FirstDeliveryTime: -1
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId: 1
+    ProductName: Bids
+    FirstDeliveryTime: 0
+    Every: "1 hour"
+  - SenderId: 1
+    ReceiverId: 13
+    ProductName: Awards
+    FirstDeliveryTime: 4
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId:
+      - 40
+      - 41
+    ProductName: DispatchAssignment
+    FirstDeliveryTime: 5
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId:
+      - 40
+      - 41
+    ProductName: Payout
+    FirstDeliveryTime: 2626204
+    Every: "1 month"
+  - SenderId: 6
+    ReceiverId: 13
+    ProductName: ForecastRequest
+    FirstDeliveryTime: -26
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId:
+      - 40
+      - 41
+    ProductName: ForecastRequestForward
+    FirstDeliveryTime: -25
+    Every: "1 hour"
+  - SenderId:
+      - 40
+      - 41
+    ReceiverId: 13
+    ProductName: MarginalCostForecast
+    FirstDeliveryTime: -22
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId: 6
+    ProductName: BidsForecast
+    FirstDeliveryTime: -21
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId: 90
+    ProductName: SupportInfoRequest
+    FirstDeliveryTime: -35
+    Every: "1 year"
+  - SenderId: 90
+    ReceiverId: 13
+    ProductName: SupportInfo
+    FirstDeliveryTime: -33
+    Every: "1 year"
+  - SenderId: 13
+    ReceiverId: 90
+    ProductName: YieldPotential
+    FirstDeliveryTime: 1
+    Every: "1 hour"
+  - SenderId: 13
+    ReceiverId: 90
+    ProductName: SupportPayoutRequest
+    FirstDeliveryTime: 2626200
+    Every: "1 month"
+  - SenderId: 90
+    ReceiverId: 13
+    ProductName: SupportPayout
+    FirstDeliveryTime: 2626202
+    Every: "1 month"

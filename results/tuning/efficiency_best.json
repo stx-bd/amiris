@@ -1,0 +1,30 @@
+{
+  "mae": 19.959302097053207,
+  "fleets": {
+    "lignite": {
+      "builder_id": 2001,
+      "min": 0.46,
+      "max": 0.46
+    },
+    "hard coal": {
+      "builder_id": 2002,
+      "min": 0.4,
+      "max": 0.46
+    },
+    "CCGT": {
+      "builder_id": 2003,
+      "min": 0.57,
+      "max": 0.6
+    },
+    "OCGT": {
+      "builder_id": 2004,
+      "min": 0.35,
+      "max": 0.35
+    },
+    "oil": {
+      "builder_id": 2005,
+      "min": 0.34,
+      "max": 0.43
+    }
+  }
+}

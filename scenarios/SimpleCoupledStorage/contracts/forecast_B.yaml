@@ -1,0 +1,20 @@
+Contracts:
+  - {SenderId: 111, ReceiverId: 61, ProductName: TransmissionCapacities, FirstDeliveryTime: -100, Every: 1 year}
+  - {SenderId: 61, ReceiverId: 99, ProductName: TransmissionAndBidForecasts, FirstDeliveryTime: -17, Every: 1 hour}
+  - {SenderId: 99, ReceiverId: 61, ProductName: MarketCouplingForecastResult, FirstDeliveryTime: -16, Every: 1 hour}
+  - {SenderId: 61, ReceiverId: 100411, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 100411, ReceiverId: 50411, ProductName: ForecastRequestForward, FirstDeliveryTime: -25, Every: 1 hour}
+  - {SenderId: 50411, ReceiverId: 411, ProductName: FuelPriceForecastRequest, FirstDeliveryTime: -24, Every: 1 hour}
+  - {SenderId: 50411, ReceiverId: 3, ProductName: Co2PriceForecastRequest, FirstDeliveryTime: -24, Every: 1 hour}
+  - {SenderId: 411, ReceiverId: 50411, ProductName: FuelPriceForecast, FirstDeliveryTime: -23, Every: 1 hour}
+  - {SenderId: 3, ReceiverId: 50411, ProductName: Co2PriceForecast, FirstDeliveryTime: -23, Every: 1 hour}
+  - {SenderId: 50411, ReceiverId: 100411, ProductName: MarginalCostForecast, FirstDeliveryTime: -22, Every: 1 hour}
+  - {SenderId: 100411, ReceiverId: 61, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}
+  - {SenderId: 61, ReceiverId: 10011, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 10011, ReceiverId: 61, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}
+  - {SenderId: 61, ReceiverId: 1211, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 1211, ReceiverId: [2011], ProductName: ForecastRequestForward, FirstDeliveryTime: -25, Every: 1 hour}
+  - {SenderId: [2011], ReceiverId: 1211, ProductName: MarginalCostForecast, FirstDeliveryTime: -22, Every: 1 hour}
+  - {SenderId: 1211, ReceiverId: 61, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}
+  - {SenderId: 61, ReceiverId: 112, ProductName: ForecastRequest, FirstDeliveryTime: -26, Every: 1 hour}
+  - {SenderId: 112, ReceiverId: 61, ProductName: BidsForecast, FirstDeliveryTime: -21, Every: 1 hour}

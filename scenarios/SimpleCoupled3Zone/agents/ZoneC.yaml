@@ -1,0 +1,71 @@
+Agents:
+  - Type: DayAheadMarketMultiZone
+    Id: 222
+    Attributes:
+      Clearing:
+        DistributionMethod: SAME_SHARES
+      GateClosureInfoOffsetInSeconds: 31
+      MarketZone: C
+      Transmission:
+        - MarketZone: A
+          CapacityInMW: 1500
+        - MarketZone: B
+          CapacityInMW: 800
+  - Type: FuelsMarket
+    Id: 422
+    Attributes:
+      FuelPrices:
+        - FuelType: NATURAL_GAS
+          Price: 80.0
+          ConversionFactor: 1.0
+  - Type: ConventionalPlantOperator
+    Id: 50422
+  - Type: PredefinedPlantBuilder
+    Id: 200422
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: NATURAL_GAS
+        SpecificCo2EmissionsInTperMWH: 0.202
+        OutageFactor: 0.05
+        OpexVarInEURperMWH: 1.5
+        CyclingCostInEURperMW: 30.0
+      Efficiency:
+        Minimal: 0.33
+        Maximal: 0.45
+      BlockSizeInMW: 150.0
+      InstalledPowerInMW: 20000.
+  - Type: ConventionalTrader
+    Id: 100422
+    Attributes:
+      MinimumMarkup: -5
+      MaximumMarkup: 10
+  - Type: DemandTrader
+    Id: 20022
+    Attributes:
+      Loads:
+        - ValueOfLostLoad: 3000.0
+          DemandSeries: "./timeseries/load_B.csv"
+  - Type: NoSupportTrader
+    Id: 1222
+    Attributes:
+      ShareOfRevenues: 0.0
+      ForecastError:
+        Mean: 0.
+        StandardDeviation: 0.
+  - Type: SupportPolicy
+    Id: 9022
+    Attributes:
+      SetSupportData:
+        - PolicySet: Undefined
+          FIT:
+            TsFit: 0.
+  - Type: VariableRenewableOperator
+    Id: 2022
+    Attributes:
+      PolicySet: WindOn
+      EnergyCarrier: WindOn
+      SupportInstrument: CP
+      InstalledPowerInMW: 15000.
+      OpexVarInEURperMWH: 0.
+      YieldProfile: "./timeseries/wind_yield_profile_A.csv"

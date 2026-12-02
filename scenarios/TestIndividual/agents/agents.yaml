@@ -1,0 +1,172 @@
+Agents:
+  - Type: DayAheadMarketSingleZone
+    Id: 1
+    Attributes:
+      Clearing:
+        DistributionMethod: SAME_SHARES
+      GateClosureInfoOffsetInSeconds: 31
+  - Type: CarbonMarket
+    Id: 3
+    Attributes:
+      OperationMode: FIXED
+      Co2Prices: "./timeseries/co2_price.csv"
+  - Type: FuelsMarket
+    Id: 4
+    Attributes:
+      FuelPrices:
+        - FuelType: HARD_COAL
+          Price: "./timeseries/coal_price.csv"
+          ConversionFactor: 1.0
+        - FuelType: NATURAL_GAS
+          Price: "./timeseries/gas_price.csv"
+          ConversionFactor: 1.0
+        - FuelType: LIGNITE
+          Price: 5.0
+          ConversionFactor: 1.0
+  - Type: DemandTrader
+    Id: 100
+    Attributes:
+      Loads:
+        - ValueOfLostLoad: 3000.0
+          DemandSeries: "./timeseries/load.csv"
+  - Type: IndividualPlantBuilder
+    Id: 2001
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: HARD_COAL
+        SpecificCo2EmissionsInTperMWH: 0.34
+        OutageFactor: "./timeseries/coal_outage.csv"
+        OpexVarInEURperMWH: 3.0
+        CyclingCostInEURperMW: 25.0
+        MustRunFactor: 0.15
+      Plants:
+        - Efficiency: 0.38
+          NetCapacityInMW: 800.0
+        - Efficiency: 0.41
+          NetCapacityInMW: 600.0
+          Id: B
+        - Efficiency: 0.41
+          NetCapacityInMW: 500.0
+        - Efficiency: 0.44
+          NetCapacityInMW: 700.0
+          ActivationTime: "2025-02-15_00:00:00"
+        - Efficiency: 0.36
+          NetCapacityInMW: 900.0
+          DeactivationTime: "2025-03-20_00:00:00"
+        - Efficiency: 0.45
+          NetCapacityInMW: 400.0
+          Override:
+            OpexVarInEURperMWH: 3.5
+            OutageFactor: 0.15
+            MustRunFactor: 0.5
+        - Efficiency: 0.38
+          NetCapacityInMW: 300.0
+        - Efficiency: 0.43
+          NetCapacityInMW: 650.0
+          ActivationTime: "2025-01-20_12:00:00"
+          DeactivationTime: "2025-04-10_00:00:00"
+        - Efficiency: 0.41
+          NetCapacityInMW: 250.0
+          Override:
+            MustRunFactor: "./timeseries/coal_mustrun.csv"
+  - Type: IndividualPlantBuilder
+    Id: 2002
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: NATURAL_GAS
+        SpecificCo2EmissionsInTperMWH: 0.202
+        OutageFactor: "./timeseries/gas_outage.csv"
+        OpexVarInEURperMWH: 1.2
+        CyclingCostInEURperMW: 25.0
+      Plants:
+        - Efficiency: 0.36
+          NetCapacityInMW: 450.0
+        - Efficiency: 0.52
+          NetCapacityInMW: 380.0
+          Override:
+            OutageFactor: "./timeseries/gas_outage_b.csv"
+        - Efficiency: 0.55
+          NetCapacityInMW: 420.0
+        - Efficiency: 0.4
+          NetCapacityInMW: 300.0
+          Override:
+            OpexVarInEURperMWH: 6.0
+            CyclingCostInEURperMW: 10.0
+        - Efficiency: 0.52
+          NetCapacityInMW: 200.0
+          ActivationTime: "2025-03-01_00:00:00"
+        - Efficiency: 0.58
+          NetCapacityInMW: 500.0
+        - Efficiency: 0.33
+          NetCapacityInMW: 350.0
+        - Efficiency: 0.36
+          NetCapacityInMW: 275.0
+  - Type: PredefinedPlantBuilder
+    Id: 2003
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: 60
+      Prototype:
+        FuelType: LIGNITE
+        SpecificCo2EmissionsInTperMWH: 0.4
+        OutageFactor: 0.03
+        OpexVarInEURperMWH: 4.0
+        CyclingCostInEURperMW: 20.0
+        MustRunFactor: 0.6
+      Efficiency:
+        Minimal: 0.37
+        Maximal: 0.37
+      BlockSizeInMW: 700.0
+      InstalledPowerInMW: 7350.0
+  - Type: ConventionalPlantOperator
+    Id: 501
+  - Type: ConventionalPlantOperator
+    Id: 502
+  - Type: ConventionalPlantOperator
+    Id: 503
+  - Type: ConventionalTrader
+    Id: 1001
+    Attributes:
+      MinimumMarkup: 0.0
+      MaximumMarkup: 4.0
+  - Type: ConventionalTrader
+    Id: 1002
+    Attributes:
+      MinimumMarkup: -1.0
+      MaximumMarkup: 7.0
+  - Type: ConventionalTrader
+    Id: 1003
+    Attributes:
+      MinimumMarkup: 0.0
+      MaximumMarkup: 4.0
+  - Type: SystemOperatorTrader
+    Id: 13
+  - Type: SupportPolicy
+    Id: 90
+    Attributes:
+      SetSupportData:
+        - PolicySet: PvFit
+          FIT:
+            TsFit: 100.0
+        - PolicySet: WindFit
+          FIT:
+            TsFit: 90.0
+  - Type: VariableRenewableOperator
+    Id: 40
+    Attributes:
+      PolicySet: PvFit
+      EnergyCarrier: PV
+      InstalledPowerInMW: 8000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: FIT
+      YieldProfile: "./timeseries/pv_a.csv"
+  - Type: VariableRenewableOperator
+    Id: 41
+    Attributes:
+      PolicySet: WindFit
+      EnergyCarrier: WindOn
+      InstalledPowerInMW: 4000.0
+      OpexVarInEURperMWH: 0.0
+      SupportInstrument: FIT
+      YieldProfile: "./timeseries/wind_a.csv"

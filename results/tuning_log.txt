@@ -1,0 +1,90 @@
+start (full table ranges): MAE 28.254  [21 workers]
+  step 0.02 lignite min: best (np.float64(0.46), 0.46)  MAE 25.619  (42s)
+  step 0.02 lignite max: best (np.float64(0.46), 0.46)  MAE 25.619  (42s)
+  step 0.02 hard coal min: best (np.float64(0.44), 0.46)  MAE 23.729  (69s)
+  step 0.02 hard coal max: best (np.float64(0.44), 0.46)  MAE 23.729  (85s)
+  step 0.02 CCGT min: best (np.float64(0.55), 0.6)  MAE 20.166  (129s)
+  step 0.02 CCGT max: best (np.float64(0.55), 0.6)  MAE 20.166  (147s)
+  step 0.02 OCGT min: best (0.35, 0.44)  MAE 20.166  (166s)
+  step 0.02 OCGT max: best (0.35, 0.44)  MAE 20.166  (185s)
+  step 0.02 oil min: best (np.float64(0.35), 0.43)  MAE 20.083  (219s)
+  step 0.02 oil max: best (np.float64(0.35), 0.43)  MAE 20.083  (237s)
+  step 0.02 lignite min: best (np.float64(0.46), 0.46)  MAE 20.083  (263s)
+  step 0.02 lignite max: best (np.float64(0.46), 0.46)  MAE 20.083  (263s)
+  step 0.02 hard coal min: best (np.float64(0.42), 0.46)  MAE 20.060  (291s)
+  step 0.02 hard coal max: best (np.float64(0.42), 0.46)  MAE 20.060  (305s)
+  step 0.02 CCGT min: best (np.float64(0.57), 0.6)  MAE 20.050  (340s)
+  step 0.02 CCGT max: best (np.float64(0.57), 0.6)  MAE 20.050  (355s)
+  step 0.02 OCGT min: best (0.35, 0.44)  MAE 20.050  (371s)
+  step 0.02 OCGT max: best (0.35, np.float64(0.35))  MAE 19.971  (389s)
+  step 0.02 oil min: best (np.float64(0.35), 0.43)  MAE 19.971  (415s)
+  step 0.02 oil max: best (np.float64(0.35), 0.43)  MAE 19.971  (431s)
+  step 0.02 lignite min: best (np.float64(0.46), 0.46)  MAE 19.971  (454s)
+  step 0.02 lignite max: best (np.float64(0.46), 0.46)  MAE 19.971  (454s)
+  step 0.02 hard coal min: best (np.float64(0.4), 0.46)  MAE 19.961  (479s)
+  step 0.02 hard coal max: best (np.float64(0.4), 0.46)  MAE 19.961  (496s)
+  step 0.02 CCGT min: best (np.float64(0.57), 0.6)  MAE 19.961  (530s)
+  step 0.02 CCGT max: best (np.float64(0.57), 0.6)  MAE 19.961  (544s)
+  step 0.02 OCGT min: best (0.35, np.float64(0.35))  MAE 19.961  (544s)
+  step 0.02 OCGT max: best (0.35, np.float64(0.35))  MAE 19.961  (561s)
+  step 0.02 oil min: best (np.float64(0.35), 0.43)  MAE 19.961  (586s)
+  step 0.02 oil max: best (np.float64(0.35), 0.43)  MAE 19.961  (602s)
+  step 0.02 lignite min: best (np.float64(0.46), 0.46)  MAE 19.961  (626s)
+  step 0.02 lignite max: best (np.float64(0.46), 0.46)  MAE 19.961  (626s)
+  step 0.02 hard coal min: best (np.float64(0.4), 0.46)  MAE 19.961  (649s)
+  step 0.02 hard coal max: best (np.float64(0.4), 0.46)  MAE 19.961  (664s)
+  step 0.02 CCGT min: best (np.float64(0.57), 0.6)  MAE 19.961  (699s)
+  step 0.02 CCGT max: best (np.float64(0.57), 0.6)  MAE 19.961  (714s)
+  step 0.02 OCGT min: best (0.35, np.float64(0.35))  MAE 19.961  (714s)
+  step 0.02 OCGT max: best (0.35, np.float64(0.35))  MAE 19.961  (731s)
+  step 0.02 oil min: best (np.float64(0.35), 0.43)  MAE 19.961  (758s)
+  step 0.02 oil max: best (np.float64(0.35), 0.43)  MAE 19.961  (775s)
+  step 0.01 lignite min: best (np.float64(0.46), 0.46)  MAE 19.961  (817s)
+  step 0.01 lignite max: best (np.float64(0.46), 0.46)  MAE 19.961  (817s)
+  step 0.01 hard coal min: best (np.float64(0.4), 0.46)  MAE 19.961  (857s)
+  step 0.01 hard coal max: best (np.float64(0.4), 0.46)  MAE 19.961  (876s)
+  step 0.01 CCGT min: best (np.float64(0.57), 0.6)  MAE 19.961  (947s)
+  step 0.01 CCGT max: best (np.float64(0.57), 0.6)  MAE 19.961  (962s)
+  step 0.01 OCGT min: best (0.35, np.float64(0.35))  MAE 19.961  (962s)
+  step 0.01 OCGT max: best (0.35, np.float64(0.35))  MAE 19.961  (987s)
+  step 0.01 oil min: best (np.float64(0.34), 0.43)  MAE 19.959  (1032s)
+  step 0.01 oil max: best (np.float64(0.34), 0.43)  MAE 19.959  (1058s)
+  step 0.01 lignite min: best (np.float64(0.46), 0.46)  MAE 19.959  (1099s)
+  step 0.01 lignite max: best (np.float64(0.46), 0.46)  MAE 19.959  (1099s)
+  step 0.01 hard coal min: best (np.float64(0.4), 0.46)  MAE 19.959  (1139s)
+  step 0.01 hard coal max: best (np.float64(0.4), 0.46)  MAE 19.959  (1158s)
+  step 0.01 CCGT min: best (np.float64(0.57), 0.6)  MAE 19.959  (1228s)
+  step 0.01 CCGT max: best (np.float64(0.57), 0.6)  MAE 19.959  (1243s)
+  step 0.01 OCGT min: best (0.35, np.float64(0.35))  MAE 19.959  (1243s)
+  step 0.01 OCGT max: best (0.35, np.float64(0.35))  MAE 19.959  (1268s)
+  step 0.01 oil min: best (np.float64(0.34), 0.43)  MAE 19.959  (1313s)
+  step 0.01 oil max: best (np.float64(0.34), 0.43)  MAE 19.959  (1338s)
+
+Best ranges: {
+ "lignite": {
+  "builder_id": 2001,
+  "min": 0.46,
+  "max": 0.46
+ },
+ "hard coal": {
+  "builder_id": 2002,
+  "min": 0.4,
+  "max": 0.46
+ },
+ "CCGT": {
+  "builder_id": 2003,
+  "min": 0.57,
+  "max": 0.6
+ },
+ "OCGT": {
+  "builder_id": 2004,
+  "min": 0.35,
+  "max": 0.35
+ },
+ "oil": {
+  "builder_id": 2005,
+  "min": 0.34,
+  "max": 0.43
+ }
+} 
+MAE 19.959

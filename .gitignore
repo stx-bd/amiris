@@ -1,0 +1,8 @@
+# Track only pyamiris, scenarios, results
+/*
+!/.gitignore
+!/pyamiris/
+!/scenarios/
+!/results/
+__pycache__/
+*.pyc

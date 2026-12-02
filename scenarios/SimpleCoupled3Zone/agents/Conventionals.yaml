@@ -1,0 +1,58 @@
+Variables:
+  - &portfolioBuildingOffset 60
+
+Agents:
+#######################
+#      Market A       #
+#######################
+  - Type: ConventionalPlantOperator
+    Id: 504
+
+  - Type: PredefinedPlantBuilder
+    Id: 2004
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: NATURAL_GAS
+        SpecificCo2EmissionsInTperMWH: 0.202
+        OutageFactor: 0.0397
+        OpexVarInEURperMWH: 1.2
+        CyclingCostInEURperMW: 30.0
+      Efficiency: 
+        Minimal: 0.3
+        Maximal: 0.42
+      BlockSizeInMW: 100.0
+      InstalledPowerInMW: 30000.
+
+  - Type: ConventionalTrader
+    Id: 1004
+    Attributes:
+      MinimumMarkup: 0
+      MaximumMarkup: 0
+#######################
+#      Market B       #
+#######################
+  - Type: ConventionalPlantOperator
+    Id: 50411
+
+  - Type: PredefinedPlantBuilder
+    Id: 200411
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: NATURAL_GAS
+        SpecificCo2EmissionsInTperMWH: 0.202
+        OutageFactor: 0.0397
+        OpexVarInEURperMWH: 1.2
+        CyclingCostInEURperMW: 33.0
+      Efficiency:
+        Minimal: 0.29
+        Maximal: 0.38
+      BlockSizeInMW: 100.0
+      InstalledPowerInMW: 50000.
+
+  - Type: ConventionalTrader
+    Id: 100411
+    Attributes:
+      MinimumMarkup: 0
+      MaximumMarkup: 0

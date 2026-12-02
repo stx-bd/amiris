@@ -1,0 +1,10 @@
+AgentGroups:
+  - &policy 9022
+  - &allMarketers 1222
+
+Contracts:
+  - SenderId: *allMarketers
+    ReceiverId: *policy
+    ProductName: YieldPotential
+    FirstDeliveryTime: 1
+    Every: 1 hour

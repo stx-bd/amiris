@@ -1,0 +1,128 @@
+Variables:
+  - &portfolioBuildingOffset 60
+
+Agents:
+  - Type: PredefinedPlantBuilder
+    Id: 2001
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: LIGNITE
+        SpecificCo2EmissionsInTperMWH: 0.3636
+        OutageFactor: "./timeseries/lignite_outage.csv"
+        MustRunFactor: "./timeseries/lignite_must_run.csv"
+        OpexVarInEURperMWH: 3.3
+        CyclingCostInEURperMW: 50.0
+      Efficiency:
+        Minimal: 0.3
+        Maximal: 0.46
+      BlockSizeInMW: 500.0
+      InstalledPowerInMW: 15079.
+
+  - Type: PredefinedPlantBuilder
+    Id: 2002
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: HARD_COAL
+        SpecificCo2EmissionsInTperMWH: 0.3384
+        OutageFactor: "./timeseries/hard_coal_outage.csv"
+        MustRunFactor: "./timeseries/hard_coal_must_run.csv"
+        OpexVarInEURperMWH: 3.3
+        CyclingCostInEURperMW: 50.0
+      Efficiency:
+        Minimal: 0.3
+        Maximal: 0.46
+      BlockSizeInMW: 300.0
+      InstalledPowerInMW: 14163.
+
+  - Type: PredefinedPlantBuilder
+    Id: 2003
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: NATURAL_GAS # combined cycle gas power plants
+        SpecificCo2EmissionsInTperMWH: 0.2052
+        OutageFactor: "./timeseries/natural_gas_outage.csv"
+        MustRunFactor: "./timeseries/natural_gas_must_run.csv"
+        OpexVarInEURperMWH: 1.6
+        CyclingCostInEURperMW: 25.0
+      Efficiency:
+        Minimal: 0.33
+        Maximal: 0.6
+      BlockSizeInMW: 200.0
+      InstalledPowerInMW: 15683.
+
+  - Type: PredefinedPlantBuilder
+    Id: 2004
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: NATURAL_GAS # open cycle gas power plants
+        SpecificCo2EmissionsInTperMWH: 0.2052
+        OutageFactor: "./timeseries/natural_gas_outage.csv"
+        MustRunFactor: "./timeseries/natural_gas_must_run.csv"
+        OpexVarInEURperMWH: 1.6
+        CyclingCostInEURperMW: 20.0
+      Efficiency:
+        Minimal: 0.35
+        Maximal: 0.44
+      BlockSizeInMW: 100.0
+      InstalledPowerInMW: 15260.
+
+  - Type: PredefinedPlantBuilder
+    Id: 2005
+    Attributes:
+      PortfolioBuildingOffsetInSeconds: *portfolioBuildingOffset
+      Prototype:
+        FuelType: OIL # oil, other fossil fuels, mixed fossil fuels
+        SpecificCo2EmissionsInTperMWH: 0.2808
+        OutageFactor: 0.07
+        OpexVarInEURperMWH: 2.2
+        CyclingCostInEURperMW: 50.0
+      Efficiency:
+        Minimal: 0.25
+        Maximal: 0.43
+      BlockSizeInMW: 100.0
+      InstalledPowerInMW: 6244.
+
+  - Type: ConventionalTrader # LIGNITE
+    Id: 1001
+    Attributes:
+      MinimumMarkup: -45
+      MaximumMarkup: 0
+  - Type: ConventionalTrader # HARD_COAL
+    Id: 1002
+    Attributes:
+      MinimumMarkup: -15
+      MaximumMarkup: 10
+  - Type: ConventionalTrader # NATURAL_GAS CCGT
+    Id: 1003
+    Attributes:
+      MinimumMarkup: 0
+      MaximumMarkup: 30
+  - Type: ConventionalTrader # NATURAL_GAS OCGT
+    Id: 1004
+    Attributes:
+      MinimumMarkup: 30
+      MaximumMarkup: 50
+  - Type: ConventionalTrader # OIL
+    Id: 1005
+    Attributes:
+      MinimumMarkup: 0
+      MaximumMarkup: 0
+
+  - Type: ConventionalPlantOperator # LIGNITE
+    Id: 501
+
+  - Type: ConventionalPlantOperator # HARD_COAL
+    Id: 502
+
+  - Type: ConventionalPlantOperator # NATURAL_GAS CCGT
+    Id: 503
+
+  - Type: ConventionalPlantOperator # NATURAL_GAS OCGT
+    Id: 504
+
+  - Type: ConventionalPlantOperator # OIL
+    Id: 505
